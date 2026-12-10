@@ -1,0 +1,43 @@
+@use "sass:color";
+
+@mixin boton($color-fondo, $color-borde) {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: $color-fondo;
+  border: 2px solid $color-borde;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: color.scale($color-fondo, $lightness: -10%);
+  }
+}
+
+$color-primario: #3498db;
+$color-fondo: #efefef;
+$fuente-principal: Arial, sans-serif;
+$tamanio-texto: 16px;
+
+body {
+  font-family: $fuente-principal;
+  font-size: $tamanio-texto;
+  background-color: $color-fondo;
+}
+
+.contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: $color-fondo;
+  border: 1px solid $color-primario;
+}
+
+.btn {
+  @include boton(
+    $color-primario,
+    color.scale($color-primario, $lightness: -10%)
+  );
+}
